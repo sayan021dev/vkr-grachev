@@ -1,0 +1,11 @@
+{
+  "name": "КС-Тест-01",
+  "type": "Компрессорная станция магистрального газопровода",
+  "description": "Полностью синтетический стенд для исследования методов комплексной оценки защищенности.",
+  "profile_id": "gas_transport",
+  "environment": "IT + OT",
+  "segments": ["Corporate IT", "DMZ", "OT supervisory", "Process control"],
+  "topology": ["Corporate IT", "DMZ", "OT supervisory segment", "SCADA", "PLC", "Technological equipment"],
+  "assets": ["Active Directory", "VPN / remote access", "SIEM", "Firewall", "Engineering workstation", "Historian", "Backup server"]
+}
+

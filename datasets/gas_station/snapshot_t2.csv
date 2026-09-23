@@ -1,0 +1,32 @@
+metric_id,raw_value,status,source,evidence_name,evidence_type,comment,timestamp,applicable
+r1_security_owner,1,observed,Ручной ввод,Приказ о назначении,document,,2026-06-15T09:00:00Z,true
+r1_security_function,0.9,observed,Ручной ввод,Положение о функции ИБ,document,,2026-06-15T09:00:00Z,true
+r1_supplier_requirements,86,observed,CSV import,Реестр договоров,report,,2026-06-15T09:00:00Z,true
+r1_asset_inventory,94,observed,CSV import,Выгрузка реестра активов,dataset,,2026-06-15T09:00:00Z,true
+r1_change_management,0.88,observed,Ручной ввод,Регламент изменений,document,,2026-06-15T09:00:00Z,true
+r1_evidence_freshness,30,observed,Ручной ввод,Журнал актуализации,log,,2026-06-15T09:00:00Z,true
+r1_risk_review,92,observed,Ручной ввод,План пересмотра рисков,report,,2026-06-15T09:00:00Z,true
+r2_password_policy,92,observed,CSV import,Отчет проверки политик,report,,2026-06-15T09:00:00Z,true
+r2_mfa,94,observed,CSV import,Отчет IAM №8,report,Включена MFA критичных доступов,2026-06-15T09:00:00Z,true
+r2_terminated_accounts,98,observed,CSV import,Сверка HR и AD,report,,2026-06-15T09:00:00Z,true
+r2_privileged_accounts,91,observed,CSV import,Реестр администраторов,dataset,,2026-06-15T09:00:00Z,true
+r2_service_accounts,82,observed,CSV import,Реестр сервисных записей,dataset,,2026-06-15T09:00:00Z,true
+r2_phishing_resilience,86,observed,Ручной ввод,Учебная симуляция,report,,2026-06-15T09:00:00Z,true
+r2_access_review,90,observed,Ручной ввод,Протокол пересмотра,document,,2026-06-15T09:00:00Z,true
+r3_perimeter,0.92,observed,Ручной ввод,Аудит периметра,report,,2026-06-15T09:00:00Z,true
+r3_critical_vulnerabilities,1,observed,CSV import,Отчет vulnerability scanner №24,scanner_report,Критические уязвимости устранены,2026-06-15T09:00:00Z,true
+r3_patching,91,observed,CSV import,Отчет управления обновлениями,report,,2026-06-15T09:00:00Z,true
+r3_edr,96,observed,CSV import,Консоль EDR,dashboard,,2026-06-15T09:00:00Z,true
+r3_it_ot_segmentation,0.88,observed,Ручной ввод,Схема сетевого зонирования,diagram,Развернуты контролируемые зоны,2026-06-15T09:00:00Z,true
+r3_ot_inventory,92,observed,CSV import,Реестр OT,dataset,,2026-06-15T09:00:00Z,true
+r3_engineering_workstations,0.84,observed,Ручной ввод,Чек-лист инженерных станций,checklist,,2026-06-15T09:00:00Z,true
+r3_remote_access,90,observed,CSV import,Журнал VPN,log,,2026-06-15T09:00:00Z,true
+r3_it_ot_flows,88,observed,Ручной ввод,Матрица сетевых потоков,document,,2026-06-15T09:00:00Z,true
+r4_log_collection,94,observed,CSV import,Отчет покрытия источников,report,,2026-06-15T09:00:00Z,true
+r4_siem,0.9,observed,Ручной ввод,Каталог правил SIEM,document,,2026-06-15T09:00:00Z,true
+r4_privileged_monitoring,90,observed,CSV import,Отчет PAM,report,,2026-06-15T09:00:00Z,true
+r4_incident_response,0.92,observed,Ручной ввод,План реагирования,document,Планы актуализированы после учений,2026-06-15T09:00:00Z,true
+r4_ot_monitoring,88,observed,CSV import,Отчет OT monitoring,report,,2026-06-15T09:00:00Z,true
+r4_exercises,84,observed,Ручной ввод,Протокол тренировки,document,,2026-06-15T09:00:00Z,true
+r4_backup_restore,96,observed,CSV import,Протокол восстановления,report,,2026-06-15T09:00:00Z,true
+

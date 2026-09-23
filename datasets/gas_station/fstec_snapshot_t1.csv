@@ -1,0 +1,17 @@
+metric_id,raw_value,status,source,evidence_name,evidence_type,comment,timestamp,applicable
+fstec_k11,1,observed,Ручной ввод,Приказ и должностные обязанности,document,,2026-03-15T09:00:00Z,true
+fstec_k12,1,observed,Ручной ввод,Положение о функции ИБ,document,,2026-03-15T09:00:00Z,true
+fstec_k13,0,observed,Ручной ввод,Условия договора с подрядчиком,document,Требования ИБ не подтверждены,2026-03-15T09:00:00Z,true
+fstec_k21,0,observed,Ручной ввод,Проверка парольной политики,report,Выявлены несоответствующие настройки,2026-03-15T09:00:00Z,true
+fstec_k22,30,observed,CSV import,Отчет по MFA,report,,2026-03-15T09:00:00Z,true
+fstec_k23,1,observed,Ручной ввод,Проверка сервисных записей,report,,2026-03-15T09:00:00Z,true
+fstec_k24,0,observed,CSV import,Сверка HR и учетных записей,report,Обнаружены активные учетные записи бывших работников,2026-03-15T09:00:00Z,true
+fstec_k31,80,observed,CSV import,Отчет по периметру,report,,2026-03-15T09:00:00Z,true
+fstec_k32,0,observed,CSV import,Отчет по внешним уязвимостям,scanner_report,,2026-03-15T09:00:00Z,true
+fstec_k33,70,observed,CSV import,Отчет по уязвимостям узлов,scanner_report,,2026-03-15T09:00:00Z,true
+fstec_k34,60,observed,CSV import,Отчет почтовой защиты,report,,2026-03-15T09:00:00Z,true
+fstec_k35,1,observed,Ручной ввод,Отчет централизованной АВЗ,report,,2026-03-15T09:00:00Z,true
+fstec_k36,1,observed,Ручной ввод,Договор на очистку трафика,document,,2026-03-15T09:00:00Z,true
+fstec_k41,1,observed,CSV import,Отчет мониторинга привилегированных записей,report,,2026-03-15T09:00:00Z,true
+fstec_k42,75,observed,CSV import,Отчет покрытия источников событий,report,,2026-03-15T09:00:00Z,true
+fstec_k43,1,observed,Ручной ввод,Порядок реагирования на инциденты,document,,2026-03-15T09:00:00Z,true

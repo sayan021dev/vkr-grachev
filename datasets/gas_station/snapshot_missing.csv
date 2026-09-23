@@ -1,0 +1,21 @@
+metric_id,raw_value,status,source,evidence_name,evidence_type,comment,timestamp,applicable
+r1_security_owner,1,observed,Ручной ввод,Приказ о назначении,document,,2026-07-15T09:00:00Z,true
+r1_security_function,0.9,observed,Ручной ввод,Положение о функции ИБ,document,,2026-07-15T09:00:00Z,true
+r1_supplier_requirements,,missing,CSV import,,,Нет выгрузки,2026-07-15T09:00:00Z,true
+r1_asset_inventory,94,observed,CSV import,Выгрузка реестра активов,dataset,,2026-07-15T09:00:00Z,true
+r2_password_policy,92,observed,CSV import,Отчет проверки политик,report,,2026-07-15T09:00:00Z,true
+r2_mfa,94,observed,CSV import,Отчет IAM №8,report,,2026-07-15T09:00:00Z,true
+r2_terminated_accounts,,missing,CSV import,,,Нет выгрузки,2026-07-15T09:00:00Z,true
+r2_privileged_accounts,91,observed,CSV import,Реестр администраторов,dataset,,2026-07-15T09:00:00Z,true
+r3_perimeter,0.92,observed,Ручной ввод,Аудит периметра,report,,2026-07-15T09:00:00Z,true
+r3_critical_vulnerabilities,1,observed,CSV import,Отчет vulnerability scanner №24,scanner_report,,2026-07-15T09:00:00Z,true
+r3_patching,,missing,CSV import,,,Нет выгрузки,2026-07-15T09:00:00Z,true
+r3_edr,96,observed,CSV import,Консоль EDR,dashboard,,2026-07-15T09:00:00Z,true
+r3_it_ot_segmentation,0.88,observed,Ручной ввод,Схема сетевого зонирования,diagram,,2026-07-15T09:00:00Z,true
+r3_ot_inventory,92,observed,CSV import,Реестр OT,dataset,,2026-07-15T09:00:00Z,true
+r3_engineering_workstations,,not_applicable,Ручной ввод,,,Исключено для эксперимента,2026-07-15T09:00:00Z,false
+r4_log_collection,94,observed,CSV import,Отчет покрытия источников,report,,2026-07-15T09:00:00Z,true
+r4_siem,0.9,observed,Ручной ввод,Каталог правил SIEM,document,,2026-07-15T09:00:00Z,true
+r4_privileged_monitoring,,missing,CSV import,,,Нет выгрузки,2026-07-15T09:00:00Z,true
+r4_incident_response,0.92,observed,Ручной ввод,План реагирования,document,,2026-07-15T09:00:00Z,true
+r4_ot_monitoring,88,observed,CSV import,Отчет OT monitoring,report,,2026-07-15T09:00:00Z,true
