@@ -1,4 +1,5 @@
 from abc import ABC, abstractmethod
+from collections.abc import Iterable
 
 from app.domain.models import AssessmentResult, MetricValue
 
@@ -16,9 +17,13 @@ class Repository(ABC):
     @abstractmethod
     def get_metric_values(self, object_id: int) -> dict[str, MetricValue]: ...
 
+    def upsert_metric(self, object_id: int, value: MetricValue) -> None:
+        self.write_metric_values(object_id, [value])
+
     @abstractmethod
-    def upsert_metric(self, object_id: int, value: MetricValue) -> None: ...
+    def write_metric_values(
+        self, object_id: int, values: Iterable[MetricValue], *, replace_metric_ids: Iterable[str] = (),
+    ) -> None: ...
 
     @abstractmethod
     def save_assessment(self, result: AssessmentResult) -> dict: ...
-

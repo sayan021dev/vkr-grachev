@@ -1,0 +1,96 @@
+{
+  "profile_id": "oil_pumping",
+  "name": "Перекачка нефти — IT/OT",
+  "description": "Исследовательский профиль синтетической нефтеперекачивающей станции",
+  "block_weights": {"R1": 0.15, "R2": 0.20, "R3": 0.35, "R4": 0.30},
+  "metrics": [
+    {
+      "metric_id": "np_r1_pump_asset_register",
+      "name": "Учёт узлов управления насосами",
+      "description": "Доля насосных агрегатов, для которых в реестре указаны контроллер, версия конфигурации и ответственный.",
+      "block": "R1",
+      "value_type": "percentage",
+      "weight": 0.60,
+      "normalization": {"kind": "linear", "min": 0, "max": 100, "target": 0.85},
+      "framework_reference": "Профиль oil_pumping: R1.1",
+      "recommendation": "Сверить реестр с ведомостью насосных агрегатов и заполнить сведения о контурах управления и ответственных."
+    },
+    {
+      "metric_id": "np_r1_shift_change_log",
+      "name": "Журнал передачи изменений между сменами",
+      "description": "Утверждён порядок передачи смене сведений о временных технологических настройках и согласованных отклонениях, в журнале есть записи.",
+      "block": "R1",
+      "value_type": "boolean",
+      "weight": 0.40,
+      "normalization": {"kind": "boolean", "target": 1},
+      "framework_reference": "Профиль oil_pumping: R1.2",
+      "recommendation": "Включить сведения о действующих временных настройках и согласованных отклонениях в журнал приёма-передачи смены."
+    },
+    {
+      "metric_id": "np_r2_vendor_maintenance_mfa",
+      "name": "MFA для сервисного доступа к оборудованию",
+      "description": "Доля разрешённых удалённых учётных записей сервисных организаций, для которых при обслуживании насосного оборудования требуется MFA.",
+      "block": "R2",
+      "value_type": "percentage",
+      "weight": 0.55,
+      "normalization": {"kind": "linear", "min": 0, "max": 100, "target": 0.85},
+      "framework_reference": "Профиль oil_pumping: R2.1",
+      "recommendation": "Подключить MFA для разрешённых сервисных учётных записей и периодически сверять их с утверждённым перечнем."
+    },
+    {
+      "metric_id": "np_r2_dispatcher_access_review",
+      "name": "Проверка полномочий диспетчеров",
+      "description": "Доля диспетчерских записей с проверенным соответствием полномочий функциям смены за последний контрольный период.",
+      "block": "R2",
+      "value_type": "percentage",
+      "weight": 0.45,
+      "normalization": {"kind": "linear", "min": 0, "max": 100, "target": 0.80},
+      "framework_reference": "Профиль oil_pumping: R2.2",
+      "recommendation": "Проверить диспетчерские роли по матрице полномочий и устранить выявленные избыточные права."
+    },
+    {
+      "metric_id": "np_r3_pump_controller_zoning",
+      "name": "Зонирование контроллеров насосных агрегатов",
+      "description": "Доля контроллеров насосов в технологических зонах с утверждённым перечнем разрешённых связей для управления и диагностики.",
+      "block": "R3",
+      "value_type": "percentage",
+      "weight": 0.60,
+      "normalization": {"kind": "linear", "min": 0, "max": 100, "target": 0.85},
+      "framework_reference": "Профиль oil_pumping: R3.1",
+      "recommendation": "Утвердить перечень технологических связей и проверить соответствие фактического зонирования проектной документации."
+    },
+    {
+      "metric_id": "np_r3_plc_baseline_check",
+      "name": "Сверка конфигураций контроллеров",
+      "description": "Доля контроллеров насосного оборудования с документированной проверкой конфигурации по утверждённой версии.",
+      "block": "R3",
+      "value_type": "percentage",
+      "weight": 0.40,
+      "normalization": {"kind": "linear", "min": 0, "max": 100, "target": 0.85},
+      "framework_reference": "Профиль oil_pumping: R3.2",
+      "recommendation": "Включить сверку версий конфигурации в согласованные процедуры обслуживания и оформлять результаты."
+    },
+    {
+      "metric_id": "np_r4_pressure_event_coverage",
+      "name": "Журналирование событий по давлению",
+      "description": "Доля предусмотренных проектом событий по отклонениям давления, которые регистрируются для последующего разбора.",
+      "block": "R4",
+      "value_type": "percentage",
+      "weight": 0.55,
+      "normalization": {"kind": "linear", "min": 0, "max": 100, "target": 0.80},
+      "framework_reference": "Профиль oil_pumping: R4.1",
+      "recommendation": "Сверить журналируемые события с проектной матрицей и устранить пробелы в регистрации и хранении."
+    },
+    {
+      "metric_id": "np_r4_control_restore_drill",
+      "name": "Учебное восстановление управления насосом",
+      "description": "Есть протокол успешной стендовой проверки восстановления утверждённой конфигурации контроллера насосного агрегата.",
+      "block": "R4",
+      "value_type": "boolean",
+      "weight": 0.45,
+      "normalization": {"kind": "boolean", "target": 1},
+      "framework_reference": "Профиль oil_pumping: R4.2",
+      "recommendation": "Провести стендовую проверку восстановления утверждённой конфигурации и оформить её результаты."
+    }
+  ]
+}

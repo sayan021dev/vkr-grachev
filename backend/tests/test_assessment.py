@@ -49,6 +49,58 @@ def test_missing_is_not_zero_in_extended(profile, definitions, t2):
     assert r2_without_mfa.score > 0.8
 
 
+def test_extended_empty_or_not_applicable_has_no_evidence(profile, definitions):
+    engine = ExtendedAssessmentEngine()
+    not_applicable = {m.metric_id: MetricValue(metric_id=m.metric_id, status="not_applicable") for m in definitions}
+    for values in ({}, not_applicable):
+        result = engine.assess(1, profile, definitions, values)
+        assert (result.score, result.coverage) == (0, 0)
+        assert result.status_label == "Недостаточно данных"
+
+
+def test_extended_keeps_perfect_partial_score_when_evidence_is_insufficient(profile, definitions):
+    definition = definitions[0]
+    values = {definition.metric_id: MetricValue(metric_id=definition.metric_id, status="observed", raw_value=True)}
+    result = ExtendedAssessmentEngine().assess(1, profile, definitions, values)
+    assert (result.score, result.coverage) == (1, 0.014)
+    assert result.status_label == "Недостаточно данных"
+    assert all("документ" in item.measure.lower() for item in result.recommendations)
+
+
+def test_extended_empty_applicable_block_is_insufficient_above_threshold(profile, definitions, t2):
+    values = {m.metric_id: t2[m.metric_id] for m in definitions if m.block != "R1"}
+    result = ExtendedAssessmentEngine().assess(1, profile, definitions, values)
+    assert result.coverage == 0.9
+    assert result.status_label == "Недостаточно данных"
+
+    for m in definitions:
+        if m.block == "R1":
+            values[m.metric_id] = MetricValue(metric_id=m.metric_id, status="not_applicable")
+    result = ExtendedAssessmentEngine().assess(1, profile, definitions, values)
+    assert result.coverage == 1
+    assert result.status_label == "Устойчивое состояние"
+
+
+def test_extended_coverage_threshold_is_inclusive(profile, definitions, t2):
+    weights = {block: 0.25 for block in profile["block_weights"]}
+    pairs = [[m for m in definitions if m.block == block][:2] for block in weights]
+    selected = [m.model_copy(update={"weight": 0.5}) for pair in pairs for m in pair]
+    values = dict(t2)
+    for pair in pairs[:2]:
+        del values[pair[0].metric_id]
+
+    engine = ExtendedAssessmentEngine()
+    result = engine.assess(1, {**profile, "block_weights": weights}, selected, values)
+    assert result.coverage == 0.75
+    assert result.status_label == "Устойчивое состояние"
+
+    del values[pairs[2][0].metric_id]
+    result = engine.assess(1, {**profile, "block_weights": weights}, selected, values)
+    assert result.coverage == 0.625
+    assert all(block.observed_count for block in result.blocks)
+    assert result.status_label == "Недостаточно данных"
+
+
 def test_not_applicable_excluded_from_extended_denominator(profile, definitions, t0):
     t0["r3_engineering_workstations"] = MetricValue(
         metric_id="r3_engineering_workstations", status="not_applicable", applicable=False

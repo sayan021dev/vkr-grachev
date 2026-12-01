@@ -5,6 +5,9 @@ export interface KiiObject {
   id:number;name:string;type:string;description:string;profile_id:string;environment:string;
   segments:string[];topology:string[];assets:string[];created_at:string
 }
+export interface AssessmentProfile {
+  profile_id:string;name:string;description:string;block_weights:Record<string,number>
+}
 export interface Evidence {name:string;type:string;comment:string;timestamp:string}
 export interface MetricDefinition {
   metric_id:string;name:string;description:string;block:string;value_type:string;weight:number;

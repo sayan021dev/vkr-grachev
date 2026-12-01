@@ -28,10 +28,12 @@ class RuleBasedRecommendationProvider(RecommendationProvider):
             if missing:
                 problem = f"Нет данных: {metric.name}"
                 explanation = (
-                    "Показатель не подтвержден данными. В расширенной модели это снижает полноту доказательной базы; "
-                    "в нормативном профиле отсутствие подтверждения не дает зачета по частному показателю."
+                    "Без подтверждения показатель не получает зачёта."
+                    if self.missing_as_failure else
+                    "Показатель не подтверждён данными. Пропуск снижает полноту доказательной базы."
                 )
                 current_value = None
+                measure = "Запросить подтверждающие документы, проверить их актуальность и внести подтверждённые данные по показателю."
             else:
                 problem = metric.name
                 explanation = (
@@ -39,6 +41,7 @@ class RuleBasedRecommendationProvider(RecommendationProvider):
                     f"{deficit:.3f} относительно целевого состояния."
                 )
                 current_value = effective_score
+                measure = metric.recommendation
 
             items.append(
                 Recommendation(
@@ -48,7 +51,7 @@ class RuleBasedRecommendationProvider(RecommendationProvider):
                     current_value=current_value,
                     impact=round(deficit, 6),
                     priority=priority,
-                    measure=metric.recommendation,
+                    measure=measure,
                     explanation=explanation,
                     framework_reference=metric.framework_reference,
                     source=value.source,

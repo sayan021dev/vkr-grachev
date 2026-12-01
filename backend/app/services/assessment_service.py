@@ -15,7 +15,7 @@ class AssessmentService:
         profile_id = self.profiles.profile_for_mode(obj["profile_id"], mode)
         profile = self.profiles.load(profile_id)
         definitions = self.profiles.definitions(profile_id)
-        values = values_override or self.repository.get_metric_values(object_id)
+        values = self.repository.get_metric_values(object_id) if values_override is None else values_override
         engine = ExtendedAssessmentEngine() if mode == AssessmentMode.extended else FstecAssessmentEngine()
         result = engine.assess(object_id, profile, definitions, values, label)
         return self.repository.save_assessment(result) if persist else result.model_dump(mode="json")

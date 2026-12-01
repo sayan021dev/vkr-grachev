@@ -1,4 +1,4 @@
-from app.assessment.base import AssessmentEngine, BLOCK_NAMES, status_label
+from app.assessment.base import AssessmentEngine, BLOCK_NAMES, extended_status_label
 from app.assessment.coverage import calculate_coverage
 from app.assessment.normalization import normalize
 from app.domain.models import (
@@ -14,8 +14,9 @@ class ExtendedAssessmentEngine(AssessmentEngine):
         self.recommendations = recommendation_provider or RuleBasedRecommendationProvider()
 
     def assess(self, object_id, profile, definitions, values, label=None):
+        values = {m.metric_id: values.get(m.metric_id) or MetricValue(metric_id=m.metric_id) for m in definitions}
         normalized = {
-            m.metric_id: normalize(m, values.get(m.metric_id, MetricValue(metric_id=m.metric_id)))
+            m.metric_id: normalize(m, values[m.metric_id])
             for m in definitions
         }
         blocks = []
@@ -40,9 +41,8 @@ class ExtendedAssessmentEngine(AssessmentEngine):
                     applicable_count=sum(
                         1
                         for m in members
-                        if values.get(m.metric_id, MetricValue(metric_id=m.metric_id)).status
-                        != MetricStatus.not_applicable
-                        and values.get(m.metric_id, MetricValue(metric_id=m.metric_id)).applicable
+                        if values[m.metric_id].status != MetricStatus.not_applicable
+                        and values[m.metric_id].applicable
                     ),
                 )
             )
@@ -58,18 +58,19 @@ class ExtendedAssessmentEngine(AssessmentEngine):
         metric_results = [
             MetricResult(
                 definition=m,
-                value=values.get(m.metric_id, MetricValue(metric_id=m.metric_id)),
+                value=values[m.metric_id],
                 normalized_value=normalized[m.metric_id],
             )
             for m in definitions
         ]
+        coverage = calculate_coverage(definitions, values, weights)
         return AssessmentResult(
             object_id=object_id,
             mode=AssessmentMode.extended,
             profile_id=profile["profile_id"],
             score=round(total, 6),
-            coverage=calculate_coverage(definitions, values, weights),
-            status_label=status_label(total),
+            coverage=coverage,
+            status_label=extended_status_label(total, coverage, blocks),
             blocks=blocks,
             metrics=metric_results,
             recommendations=self.recommendations.build(definitions, values, normalized, weights),

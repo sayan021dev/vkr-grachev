@@ -51,7 +51,7 @@ class FstecAssessmentEngine(AssessmentEngine):
                     block=block,
                     name=BLOCK_NAMES[block],
                     score=round(score, 6) if score is not None else None,
-                    coverage=calculate_coverage(members, values),
+                    coverage=calculate_coverage(members, values, empty_coverage=1.0),
                     observed_count=sum(
                         1
                         for m in members
@@ -78,7 +78,7 @@ class FstecAssessmentEngine(AssessmentEngine):
             mode=AssessmentMode.fstec,
             profile_id=profile["profile_id"],
             score=round(total, 6),
-            coverage=calculate_coverage(definitions, values, weights),
+            coverage=calculate_coverage(definitions, values, weights, empty_coverage=1.0),
             status_label=fstec_status_label(total),
             blocks=blocks,
             metrics=metric_results,

@@ -48,35 +48,29 @@ def parse_dataset(path: Path, profile_id: str):
 
 
 def seed_demo():
-    objects = repository.list_objects()
-    if objects:
-        obj = objects[0]
-    else:
-        payload = json.loads((DATA_DIR / "object.json").read_text(encoding="utf-8"))
+    payload = json.loads((DATA_DIR / "object.json").read_text(encoding="utf-8"))
+    obj = next(
+        (item for item in repository.list_objects()
+         if item["name"] == payload["name"] and item["profile_id"] == payload["profile_id"]),
+        None,
+    )
+    if obj is None:
         obj = repository.create_object(payload)
 
     history_keys = {(item["mode"], item.get("label")) for item in repository.list_assessments(obj["id"])}
     current_values = repository.get_metric_values(obj["id"])
 
-    # Extended research model. Missing demo history is added, but user-edited current values are preserved.
-    for label in ("T0", "T1", "T2"):
-        values = parse_dataset(DATA_DIR / f"snapshot_{label.lower()}.csv", obj["profile_id"])
-        if (AssessmentMode.extended.value, label) not in history_keys:
-            assessments.run(obj["id"], AssessmentMode.extended, label, values_override=values)
-        if label == "T2":
-            for value in values.values():
-                if value.metric_id not in current_values:
-                    repository.upsert_metric(obj["id"], value)
-
-    # Separate normative FSTEC profile based on the methodology dated 11.11.2025.
-    for label in ("T0", "T1", "T2"):
-        values = parse_dataset(DATA_DIR / f"fstec_snapshot_{label.lower()}.csv", "fstec_2025")
-        if (AssessmentMode.fstec.value, label) not in history_keys:
-            assessments.run(obj["id"], AssessmentMode.fstec, label, values_override=values)
-        if label == "T2":
-            for value in values.values():
-                if value.metric_id not in current_values:
-                    repository.upsert_metric(obj["id"], value)
+    for mode, prefix in ((AssessmentMode.extended, ""), (AssessmentMode.fstec, "fstec_")):
+        for label in ("T0", "T1", "T2"):
+            if (mode.value, label) in history_keys:
+                continue
+            values = parse_dataset(DATA_DIR / f"{prefix}snapshot_{label.lower()}.csv", profile_id_for(obj, mode))
+            if label == "T2":
+                # Initial values only. Later snapshot omissions must survive restarts.
+                repository.write_metric_values(
+                    obj["id"], (value for metric_id, value in values.items() if metric_id not in current_values),
+                )
+            assessments.run(obj["id"], mode, label, values_override=values)
 
 
 @asynccontextmanager
@@ -205,8 +199,7 @@ def handle_import(kind: str, payload: ImportRequest):
         "confirmed": False,
     }
     if payload.confirm and not preview["errors"]:
-        for value in preview["values"]:
-            repository.upsert_metric(payload.object_id, value)
+        repository.write_metric_values(payload.object_id, preview["values"])
         response["confirmed"] = True
     return response
 
@@ -269,9 +262,13 @@ def load_demo(
     obj = repository.get_object(object_id)
     if not obj:
         raise HTTPException(404, "Объект не найден")
+    if obj["profile_id"] != "gas_transport":
+        raise HTTPException(400, "Демонстрационные снимки доступны для профиля транспортировки газа")
     profile_id = profile_id_for(obj, mode)
     prefix = "" if mode == AssessmentMode.extended else "fstec_"
     values = parse_dataset(DATA_DIR / f"{prefix}snapshot_{snapshot}.csv", profile_id)
-    for value in values.values():
-        repository.upsert_metric(object_id, value)
+    repository.write_metric_values(
+        object_id, values.values(),
+        replace_metric_ids=(m.metric_id for m in profiles.definitions(profile_id)),
+    )
     return {"loaded": snapshot.upper(), "metrics": len(values), "mode": mode.value}

@@ -1,11 +1,15 @@
 import type {ReactNode} from 'react'
 import {AlertCircle,CheckCircle2,LoaderCircle,X} from 'lucide-react'
+import type {Assessment} from '../types'
 
 export const formatScore=(value:number|null|undefined)=>value==null?'—':value.toFixed(2)
-export const formatPercent=(value:number|null|undefined)=>value==null?'—':`${Math.round(value*100)}%`
+const percentFormatter=new Intl.NumberFormat('ru-RU',{style:'percent',maximumFractionDigits:2})
+export const formatPercent=(value:number|null|undefined)=>value==null?'—':percentFormatter.format(value)
+export const hasInsufficientData=(assessment:Assessment)=>assessment.mode==='extended'&&assessment.status_label==='Недостаточно данных'
+export const hasPartialScore=(assessment:Assessment)=>assessment.mode==='extended'&&(assessment.coverage<1||hasInsufficientData(assessment))
 
 export function Progress({value,tone='blue'}:{value:number;tone?:'blue'|'green'|'amber'|'red'}){
- return <div className="progress"><span className={tone} style={{width:`${Math.max(2,Math.min(100,value*100))}%`}}/></div>
+ return <div className="progress"><span className={tone} style={{width:`${Math.max(0,Math.min(100,value*100))}%`}}/></div>
 }
 export function PageTitle({eyebrow,title,description,actions}:{eyebrow?:string;title:string;description?:string;actions?:ReactNode}){
  return <header className="page-title"><div>{eyebrow&&<span className="eyebrow">{eyebrow}</span>}<h1>{title}</h1>{description&&<p>{description}</p>}</div>{actions&&<div className="page-actions">{actions}</div>}</header>
